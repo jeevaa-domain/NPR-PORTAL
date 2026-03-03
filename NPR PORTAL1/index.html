@@ -1,0 +1,3756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PORTAL BY TEAM ELITE</title>
+    <link rel="icon" href="showcase image/NPR LOGO.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #264189;
+            /* Dark Blue */
+            --secondary-color: #F0B823;
+            /* Yellow/Golden */
+            --accent-color: #858FA4;
+            /* Light bluish gray */
+            --text-color: #FAFAFA;
+            /* White */
+            --light-color: #f9f9f9;
+            --dark-color: #1a2d6b;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            height: 100%;
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Hide scrollbar for IE, Edge and Firefox */
+        html {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100%;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Logo Page removed */
+
+        .logo h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: slideInFromTop 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromTop {
+            0% {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromBottom {
+            0% {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFromRight {
+            0% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Blur to Clear Animation */
+        @keyframes blurToClear {
+            0% {
+                filter: blur(10px);
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                filter: blur(0);
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .blur-to-clear {
+            animation: blurToClear 0.8s ease-out forwards;
+        }
+
+        .blur-delay-1 {
+            animation: blurToClear 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .blur-delay-2 {
+            animation: blurToClear 0.8s ease-out 0.6s forwards;
+            opacity: 0;
+        }
+
+        .blur-delay-3 {
+            animation: blurToClear 0.8s ease-out 0.9s forwards;
+            opacity: 0;
+        }
+
+        /* Image Slide In Animations */
+        @keyframes slideInLeft {
+            0% {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            0% {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        /* Scroll Animations */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            70% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .pop-in {
+            animation: popIn 0.8s ease-out forwards;
+        }
+
+        @keyframes slideInFromLeftWithDelay {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRightWithDelay {
+            0% {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-in-left-delay {
+            opacity: 0;
+            transform: translateX(-100px);
+            transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+        }
+
+        .slide-in-right-delay {
+            opacity: 0;
+            transform: translateX(100px);
+            transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+        }
+
+        .slide-in-left-delay.visible,
+        .slide-in-right-delay.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Courses Slider */
+        .courses-section {
+            padding: 40px 0;
+            background-color: #f9f9f9;
+            text-align: center;
+            overflow: hidden;
+            /* Prevent horizontal scroll on body */
+
+            /* Full Width Breakout */
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+            position: relative;
+            /* For absolute buttons */
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .slider-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev-btn {
+            left: 40px;
+        }
+
+        .next-btn {
+            right: 40px;
+        }
+
+        .courses-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .courses-section h2::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        .courses-container {
+            display: flex;
+            overflow-x: hidden;
+            /* Hide scrollbar completely and disable manual scroll if needed, or keeping auto */
+            /* scroll-snap-type: x mandatory; REMOVED for smooth flow */
+            gap: 20px;
+            padding: 50px 20px;
+            /* Increased top/bottom padding for zoom */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            align-items: center;
+            /* Center cards vertically */
+            /* padding-left: 50vw;  Adjusted/Removed in JS or kept ? Let's keep for centering if needed, but for marquee usually not needed same way. 
+               Actually for marquee loop, we just need flow. 
+            */
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .courses-container::after {
+            content: '';
+            /* Pseudo-element to help with end padding in some browsers */
+            flex: 0 0 1px;
+        }
+
+        .courses-container::-webkit-scrollbar {
+            display: none;
+            /* Hide scrollbar Chrome/Safari */
+        }
+
+        .course-card {
+            flex: 0 0 320px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            scroll-snap-align: center;
+            transition: all 0.5s ease;
+            /* Smooth transition for zoom */
+            display: flex;
+            flex-direction: column;
+            border-top: 5px solid var(--secondary-color);
+            opacity: 0.7;
+            transform: scale(0.9);
+        }
+
+        .course-card.active {
+            opacity: 1;
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .course-card:not(.active):hover {
+            opacity: 0.9;
+            transform: scale(0.95);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .course-image-wrapper {
+            overflow: hidden;
+            height: 200px;
+        }
+
+        .course-info {
+            padding: 20px;
+            text-align: left;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            height: 50px;
+            /* Fixed height for title alignment */
+            display: flex;
+            align-items: center;
+        }
+
+        .course-info p {
+            font-size: 0.9rem;
+            color: #555;
+            flex-grow: 1;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            color: var(--secondary-color);
+            font-weight: bold;
+            text-decoration: none;
+            align-self: flex-start;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .read-more-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Login Page */
+        .login-container {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--primary-color);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .login-form {
+            background-color: rgba(38, 65, 137, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 90%;
+            max-width: 400px;
+            animation: slideInFromBottom 0.8s ease-out;
+        }
+
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            user-select: none;
+            font-size: 1.2rem;
+        }
+
+        #password {
+            padding-right: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--accent-color);
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 16px;
+            /* Prevents iOS zoom on focus */
+        }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .captcha {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            background-color: var(--accent-color);
+            padding: 10px;
+            border-radius: 5px;
+            margin-right: 10px;
+            user-select: none;
+            color: var(--primary-color);
+        }
+
+        .refresh-captcha {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .refresh-captcha:active {
+            transform: scale(0.95);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            font-weight: bold;
+        }
+
+        .login-btn:hover {
+            background-color: #e0a920;
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Main Portal */
+        .portal {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            /* Changed to white */
+            color: var(--primary-color);
+            /* Changed to blue */
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--header-height);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .logo-small {
+            display: flex;
+            align-items: center;
+            margin-left: 50px;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            /* Removed border */
+            /* Professional Frame */
+            border-radius: 8px;
+            /* Rounded Square */
+            color: var(--primary-color);
+            /* Changed to blue */
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: absolute;
+            left: 15px;
+            padding: 5px 10px;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .menu-btn:active {
+            transform: scale(0.9);
+        }
+
+        .logo-small img {
+            height: 50px;
+            /* Increased height */
+            width: auto;
+            /* Maintain aspect ratio */
+            margin-right: 15px;
+            /* Increased margin */
+            border-radius: 0;
+            /* Removed rounded styling */
+            content: url("showcase image/cetlogo.jpg");
+            /* Updated logo */
+            display: block;
+            /* Removes bottom spacing */
+        }
+
+        .logo-small h1 {
+            font-size: 1.5rem;
+            -webkit-text-stroke: 1px orange;
+            /* Orange text border */
+            color: var(--primary-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: 2px solid orange;
+            /* Changed to orange */
+            color: var(--primary-color);
+            /* Changed to blue */
+            padding: 8px 25px;
+            cursor: pointer;
+            border-radius: 30px;
+            /* Pill Shape */
+            transition: all 0.3s ease;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* New Nav Dropdown */
+        .nav-dropdown {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+            /* Added to bridge gap for smoother hover */
+        }
+
+        .nav-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            border-radius: 8px;
+            margin-top: 5px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .nav-dropdown-content a {
+            color: var(--primary-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .nav-dropdown-content a:hover {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+        }
+
+        .nav-dropdown:hover .nav-dropdown-content {
+            display: block;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--dark-color);
+            box-shadow: var(--shadow);
+            transition: left 0.3s ease;
+            z-index: 200;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(to right, var(--primary-color), var(--dark-color));
+            color: white;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.3s;
+        }
+
+        .close-btn:active {
+            transform: scale(0.9);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            border-bottom: 1px solid var(--accent-color);
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .sidebar-menu a:active {
+            background-color: var(--accent-color);
+        }
+
+        .dropdown-menu {
+            list-style: none;
+            padding-left: 20px;
+            display: none;
+            animation: slideInFromLeft 0.3s ease-out;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-toggle::after {
+            content: "▼";
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+
+        .dropdown-toggle.active::after {
+            content: "▲";
+            transform: rotate(180deg);
+        }
+
+        .logout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            border: none;
+            text-align: left;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .logout-btn:active {
+            background-color: #e0a920;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px 0;
+            min-height: calc(100vh - var(--header-height) - 80px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+            animation: slideInFromTop 0.8s ease-out;
+        }
+
+        .card {
+            background-color: var(--dark-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            animation: slideInFromBottom 0.8s ease-out;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Home Page Styles */
+        #homePage {
+            position: relative;
+        }
+
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            margin-bottom: 0px;
+            border-radius: 0;
+            background-color: #000;
+            height: calc(100vh - 70px);
+            /* Fill the rest of the screen */
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            /* Full Width Breakout */
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-top: -20px;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            /* Very subtle darkening for text legibility without blue tint */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 2px 2px 4px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 850px;
+            margin: 0 auto;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8), 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+
+
+        .footer {
+            background-color: #1a1c1e;
+            /* Darker charcoal for premium look */
+            color: #d1d1d1;
+            padding: 80px 0 0 0;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2);
+            /* Subtle darkening */
+            z-index: 1;
+        }
+
+        .footer>* {
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
+            text-align: center;
+        }
+
+        .footer-col h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-logo-section img {
+            max-width: 280px;
+            height: auto;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            /* content: url("showcase%20image/cetlogo.jpg"); Removed for standard HTML src use */
+        }
+
+        .footer-motto {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-style: italic;
+            color: #aaa;
+        }
+
+        .social-connectivity {
+            margin-top: 20px;
+        }
+
+        .social-connectivity p {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-icon {
+            width: 35px;
+            height: 35px;
+            background-color: #333;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .social-icon:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+            transition: transform 0.2s;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .footer-links a::before {
+            content: '›';
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .footer-bottom {
+            background-color: var(--primary-color);
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copyright-info {
+            color: #fff;
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+
+        .footer-nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .footer-nav-links a {
+            color: #fff;
+            opacity: 0.8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: opacity 0.3s;
+        }
+
+        .footer-nav-links a:hover {
+            opacity: 1;
+            color: var(--secondary-color);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            box-shadow: 0 6px 20px rgba(240, 184, 35, 0.4);
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        /* Responsive Footer */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        .content-section {
+            margin-bottom: 50px;
+        }
+
+        .content-block {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 30px;
+        }
+
+        .content-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .content-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            opacity: 0;
+        }
+
+        .content-image.slide-in-left {
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        .content-image.slide-in-right {
+            animation: slideInRight 1s ease-out forwards;
+        }
+
+        .content-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .content-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .content-text {
+            flex: 1;
+        }
+
+        .content-text h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .content-text p {
+            margin-bottom: 15px;
+        }
+
+        .stats-section {
+            background-color: var(--dark-color);
+            padding: 40px 0;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-weight: bold;
+        }
+
+        .contact-section {
+            background-color: var(--dark-color);
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            background-color: var(--accent-color);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .department-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .department-card {
+            background-color: var(--dark-color);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .department-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .department-card:active {
+            animation: bounce 0.5s;
+        }
+
+        .department-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Hyperlapse Section */
+        .hyperlapse-section {
+            padding: 60px 0;
+            background-color: var(--primary-color);
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            position: relative;
+            min-height: 600px;
+            /* Ensure canvas has space to render */
+        }
+
+        .hyperlapse-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hyperlapse-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 5px solid var(--secondary-color);
+            /* Orange Frame */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+            /* transform: translateY(20px); */
+            /* opacity: 0; */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hyperlapse Particles Removed */
+
+        .hyperlapse-text-container {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            min-height: 100px;
+            text-align: justify;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .typing-text {
+            color: #F0B823;
+            /* Orange text */
+            font-weight: 500;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em;
+            background-color: #F0B823;
+            margin-left: 2px;
+            vertical-align: bottom;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: linear-gradient(135deg, #264189, #1a2d6b);
+            /* Portal Blue Gradient */
+            padding: 80px 0;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            color: #F0B823;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            height: 60px;
+            background: #fff;
+            color: #F0B823;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-info .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-info .stat-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 992px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-strip {
+                padding: 60px 0;
+            }
+        }
+
+
+
+        /* iOS-specific optimizations */
+        @supports (-webkit-touch-callout: none) {
+            .sidebar {
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .menu-btn,
+            .close-btn,
+            .nav-btn,
+            .login-btn,
+            .refresh-captcha {
+                -webkit-appearance: none;
+                appearance: none;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+
+            .content-block,
+            .content-block.reverse {
+                flex-direction: column;
+            }
+
+            .department-list {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                left: -100%;
+            }
+
+            .nav-buttons {
+                gap: 8px;
+            }
+
+            .nav-btn {
+                padding: 6px 10px;
+                font-size: 0.9rem;
+            }
+
+            .logo-small h1 {
+                font-size: 1.2rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                height: auto;
+                padding: 10px 0;
+            }
+
+            .logo-small {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+
+            .nav-buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-btn {
+                flex: 1;
+                text-align: center;
+                padding: 8px 5px;
+                font-size: 0.8rem;
+            }
+
+            .hero-section {
+                padding: 40px 0;
+            }
+
+            .contact-section {
+                padding: 20px;
+            }
+        }
+
+        .hyperlapse-logo {
+            position: absolute;
+            top: -50px;
+            /* Sit on top edge */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            padding: 15px;
+            border: 4px solid var(--secondary-color);
+            /* Orange */
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            object-fit: contain;
+        }
+
+        /* Vision & Mission Section */
+        .vision-mission-section {
+            padding: 20px 0;
+            background-color: #f8f9fa;
+            position: relative;
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            overflow: hidden;
+        }
+
+        .vm-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            padding: 0 50px;
+        }
+
+        .vm-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-top: 5px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, transparent 50%, rgba(240, 184, 35, 0.1) 50%);
+            border-radius: 0 0 0 80px;
+        }
+
+        .vm-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(38, 65, 137, 0.1);
+            /* Light Blue bg */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .vm-card:hover .vm-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: rotateY(360deg);
+        }
+
+        .vm-card h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .vm-card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            margin-bottom: 0;
+        }
+
+        .vm-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .vm-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        .vm-list li::before {
+            content: '\f058';
+            /* FontAwesome check-circle */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 3px;
+            color: var(--secondary-color);
+        }
+
+        /* Recruiters Section */
+        .recruiters-section {
+            padding: 60px 0;
+            background-color: var(--primary-color);
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .recruiters-section h2 {
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-size: 2.22rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .recruiters-section h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        .recruiters-container {
+            width: 100%;
+            overflow: hidden;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .recruiters-track {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            width: max-content;
+        }
+
+        .recruiter-logo {
+            flex: 0 0 auto;
+            height: 110px;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            border: 2px solid var(--secondary-color);
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .recruiter-logo:hover {
+            transform: scale(1.1);
+        }
+
+        /* R&D Page Helpers */
+        .card-header-with-icon {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .card-header-with-icon i {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-right: 15px;
+        }
+
+        .card-header-with-icon h3 {
+            margin: 0;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+
+        .compact-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .list-item {
+            padding: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+            font-size: 0.95rem;
+            color: #444;
+            border-radius: 0 4px 4px 0;
+            transition: transform 0.2s;
+        }
+
+        .list-item:hover {
+            transform: translateX(5px);
+            background: #f0f0f0;
+        }
+
+        .warning-card {
+            border-top: 4px solid #e74c3c !important;
+        }
+
+        .info-card {
+            border-top: 4px solid var(--secondary-color) !important;
+        }
+
+        .intro-card {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            text-align: center;
+            border: none !important;
+        }
+
+        .intro-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px;
+        }
+
+        .feature-item i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Logo Page Removed -->
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-form">
+            <h2>Login to NPR Portal</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group password-container">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required>
+                        <span class="toggle-password" id="togglePassword">👁️</span>
+                    </div>
+                </div>
+                <div class="captcha-container">
+                    <div class="captcha" id="captchaText">ABCD</div>
+                    <button type="button" class="refresh-captcha" id="refreshCaptcha">↻</button>
+                </div>
+                <div class="form-group">
+                    <label for="captchaInput">Enter Captcha</label>
+                    <input type="text" id="captchaInput" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <div style="margin-top: 15px; font-size: 0.9rem; text-align: center;">
+                <p>Demo Credentials:</p>
+                <p>Username: admin / faculty / student</p>
+                <p>Password: npr2024</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Portal -->
+    <div class="portal" id="portal">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <div class="logo-small">
+                    <img src="showcase image/cetlogo.jpg" alt="Logo">
+                    <h1>NPR R&D</h1>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-btn" data-page="home">HOME</button>
+                    <button class="nav-btn" data-page="about">ABOUT</button>
+                    <div class="nav-dropdown">
+                        <button class="nav-btn">RESEARCH & DEVELOPMENT <i class="fas fa-chevron-down"
+                                style="font-size: 0.8rem; margin-left: 5px;"></i></button>
+                        <div class="nav-dropdown-content">
+                            <a href="#" class="menu-link" data-page="rdEthicals">R&D ETHICALS</a>
+                            <a href="#" class="menu-link" data-page="rdPolicies">R&D POLICIES</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Menu -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Menu</h2>
+                <button class="close-btn" id="closeBtn">×</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-link" data-page="home">Home</a></li>
+                <li><a href="#" class="menu-link" data-page="about">About</a></li>
+                <li>
+                    <a href="#" class="dropdown-toggle" id="rdToggle">Research & Development</a>
+                    <ul class="dropdown-menu" id="rdMenu">
+                        <li><a href="#" class="menu-link" data-page="rdEthicals">R&D Ethicals</a></li>
+                        <li><a href="#" class="menu-link" data-page="rdPolicies">R&D Policies</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#" class="dropdown-toggle" id="deptToggle">Departments</a>
+                    <ul class="dropdown-menu" id="deptMenu">
+                        <li><a href="#" class="menu-link" data-page="ug">UG Departments</a></li>
+                        <li><a href="#" class="menu-link" data-page="pg">PG Departments</a></li>
+                        <li><a href="#" class="menu-link" data-page="phd">PhD Departments</a></li>
+                    </ul>
+                </li>
+                <li><button class="logout-btn" id="logoutBtn">Logout</button></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Home Page -->
+                <div class="page active" id="homePage">
+                    <!-- Hero Section -->
+                    <section class="hero-section">
+                        <video autoplay muted loop playsinline class="hero-video">
+                            <source src="videos/main video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <h1 class="blur-to-clear">Welcome to NPR College of Engineering and Technology</h1>
+                            <p class="blur-delay-1">Excellence in Education, Innovation in Research, Commitment to
+                                Society</p>
+                            <p class="blur-delay-2" style="font-size: 1rem; margin-top: 10px; opacity: 0.9;">(An ISO
+                                9001:2015 Certified Institution, Affiliated to Anna University, Chennai)</p>
+                        </div>
+                    </section>
+                    <!-- Hyperlapse Section -->
+                    <section class="hyperlapse-section" id="hyperlapseSection">
+                        <!-- Hyperlapse Particles Removed -->
+                        <div class="hyperlapse-container" style="position: relative; z-index: 2;">
+                            <img src="showcase image/NPR LOGO.jpg" alt="NPRCET Logo" class="hyperlapse-logo">
+                            <img src="showcase image/NPRHYPERLAPSE_0091-scaled-778x357.jpg" alt="NPR Hyperlapse"
+                                class="hyperlapse-image" id="hyperlapseImage">
+                            <div class="hyperlapse-text-container">
+                                <span id="typingText" class="typing-text"></span><span class="cursor"
+                                    id="typingCursor"></span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Courses Slider Section -->
+                    <section class="courses-section" id="coursesSection">
+                        <h2>Courses Available</h2>
+                        <button class="slider-btn prev-btn" id="prevSlideBtn">&#10094;</button>
+                        <button class="slider-btn next-btn" id="nextSlideBtn">&#10095;</button>
+                        <div class="courses-container" id="coursesContainer">
+                            <!-- UG - CSE -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/CSE.jpg" alt="B.E. CSE">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. Computer Science and Engineering</h3>
+                                    <p>Focuses on the core principles of software development, algorithms, and
+                                        hardware-software integration. Prepares students for roles like Software
+                                        Engineer and Developer through hands-on training.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - AI & DS -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/AIDS.jpg" alt="B.Tech. AI & DS">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.Tech. AI & Data Science</h3>
+                                    <p>A contemporary program designed to build a strong foundation in core AI concepts,
+                                        data mining, and analytics. Blends mathematical modeling with real-world
+                                        applications.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - CSE (AI & ML) -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/AIML.jpg" alt="B.E. CSE (AI & ML)">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. CSE (AI & Machine Learning)</h3>
+                                    <p>Specialized track focusing on building intelligent systems that can learn and
+                                        adapt. Students dive deep into neural networks, deep learning, and predictive
+                                        modeling.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - CSE (Cyber Security) -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/CYBER SECURITY.jpg" alt="B.E. CSE (Cyber Security)">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. CSE (Cyber Security)</h3>
+                                    <p>Equips students with skills to protect networks, programs, and data from digital
+                                        attacks. Emphasizes ethical hacking, cryptography, and digital forensics.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - IT -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/IT.jpg" alt="B.Tech. IT">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.Tech. Information Technology</h3>
+                                    <p>Deals with the effective use of computers and communication systems. Focuses on
+                                        networking, full-stack development, and cloud computing for IT services.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - ECE -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/ECE.jpg" alt="B.E. ECE">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. Electronics and Communication</h3>
+                                    <p>Covers circuit design, wireless communication, and embedded systems. One of the
+                                        most decorated departments, utilizing well-equipped laboratories for practical
+                                        innovation.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - EEE -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/EEE.jpg" alt="B.E. EEE">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. Electrical and Electronics</h3>
+                                    <p>Combines engineering physics and mathematics to manage electrical power systems
+                                        and electronics. Encourages projects in renewable energy and industrial
+                                        automation.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - Mechanical -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/MECH.jpg" alt="B.E. Mechanical">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. Mechanical Engineering</h3>
+                                    <p>Focused on the design, analysis, and manufacturing of mechanical systems.
+                                        Students gain experience in advanced manufacturing processes and material
+                                        science.</p>
+                                </div>
+                            </div>
+
+                            <!-- UG - Civil -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/CIVIL.jpg" alt="B.E. Civil">
+                                </div>
+                                <div class="course-info">
+                                    <h3>B.E. Civil Engineering</h3>
+                                    <p>Provides the foundation for designing and maintaining the built environment.
+                                        Emphasizes structural integrity, environmental engineering, and modern
+                                        construction.</p>
+                                </div>
+                            </div>
+
+                            <!-- Management Studies -->
+                            <div class="course-card">
+                                <div class="course-image-wrapper">
+                                    <img src="courses offered/MANAGEMENT STUDIES.jpg" alt="MBA">
+                                </div>
+                                <div class="course-info">
+                                    <h3>Management Studies (MBA)</h3>
+                                    <p>Dedicated to grooming the next generation of corporate leaders. Specializations
+                                        in Finance, HR, Marketing, and Systems with a focus on entrepreneurship.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stats Strip -->
+                    <section class="stats-strip">
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="5000">+0</span>
+                                    <span class="stat-label">Graduated Students</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="150">+0</span>
+                                    <span class="stat-label">Qualified Teachers</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon"><i class="fas fa-award"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="200">+0</span>
+                                    <span class="stat-label">Honor & Awards Win</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                                <div class="stat-info">
+                                    <span class="stat-number" data-count="3000">+0</span>
+                                    <span class="stat-label">Placed Students</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Vision & Mission Section -->
+                    <section class="vision-mission-section">
+                        <div class="vm-container">
+                            <!-- Vision -->
+                            <div class="vm-card">
+                                <div class="vm-icon"><i class="fas fa-eye"></i></div>
+                                <h2>Vision</h2>
+                                <p>To develop students with intellectual curiosity and technical expertise to meet the
+                                    global needs.</p>
+                            </div>
+
+                            <!-- Mission -->
+                            <div class="vm-card">
+                                <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+                                <h2>Mission</h2>
+                                <ul class="vm-list">
+                                    <li>To achieve academic excellence by offering quality technical education using the
+                                        best teaching techniques.</li>
+                                    <li>To improve Industry – Institute interactions and expose the industrial
+                                        atmosphere.</li>
+                                    <li>To develop interpersonal skills along with value-based education in a dynamic
+                                        learning environment.</li>
+                                    <li>To explore solutions for real-time problems in society.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Quality Policy -->
+                            <div class="vm-card">
+                                <div class="vm-icon"><i class="fas fa-certificate"></i></div>
+                                <h2>Quality Policy</h2>
+                                <ul class="vm-list">
+                                    <li>Imparting quality education in a disciplined environment.</li>
+                                    <li>Practising effective teaching techniques with state-of-the-art infrastructure.
+                                    </li>
+                                    <li>Nurturing students for continuous improvement in academics.</li>
+                                    <li>Encouraging participation of students in extracurricular activities.</li>
+                                    <li>Facilitating industrial interactions to enhance employability skills.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Quality Objectives -->
+                            <div class="vm-card">
+                                <div class="vm-icon"><i class="fas fa-award"></i></div>
+                                <h2>Quality Objective</h2>
+                                <ul class="vm-list">
+                                    <li>To secure University ranks in all disciplines.</li>
+                                    <li>To inspire students to practise morals and ethics through forums.</li>
+                                    <li>To train and assist students for recruitment in reputed industries.</li>
+                                    <li>To motivate students to do innovative projects for society with concern for
+                                        rural backgrounds.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Recruiters Section -->
+                    <section class="recruiters-section">
+                        <h2>RECRUITERS</h2>
+                        <div class="recruiters-container">
+                            <div class="recruiters-track" id="recruitersTrack">
+                                <img src="recruiters slide/alpah_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/amazon.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/apptivo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/aqua_group_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/aspire.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/avinash_industries_logo.jpg" alt="Recruiter"
+                                    class="recruiter-logo">
+                                <img src="recruiters slide/caliber_interconnects_logo.jpg" alt="Recruiter"
+                                    class="recruiter-logo">
+                                <img src="recruiters slide/delphi-tvs.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/dikit.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/face.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/foxconn.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/glow_logic.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/grantley_edu.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/hasmec.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/home_first_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/ilm.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/inspire_minds_logo.jpg" alt="Recruiter"
+                                    class="recruiter-logo">
+                                <img src="recruiters slide/jp_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/justdial.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/kgis.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/mei_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/muthoot.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/ncr_atleos_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/nice_education.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/nouveau.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/pronoia.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/q_spiders.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/relaince.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/sals.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/tcs.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/technohook.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/trans_energy_logo.jpg" alt="Recruiter"
+                                    class="recruiter-logo">
+                                <img src="recruiters slide/ttg.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/vcare.jpg" alt="Recruiter" class="recruiter-logo">
+                                <img src="recruiters slide/zf_rane_logo.jpg" alt="Recruiter" class="recruiter-logo">
+                            </div>
+                        </div>
+                </div>
+
+                <!-- About Page -->
+                <div class="page" id="aboutPage">
+                    <div class="page-header">
+                        <h2>About NPR College</h2>
+                    </div>
+                    <div class="card">
+                        <h3>College Details</h3>
+                        <p>NPR College of Engineering and Technology is a premier institution committed to providing
+                            quality education in engineering and technology.</p>
+                        <p>Established in 2001, the college has grown to become one of the leading institutions in the
+                            region with state-of-the-art infrastructure and experienced faculty.</p>
+                    </div>
+                    <div class="card">
+                        <h3>College Features</h3>
+                        <ul>
+                            <li>Modern infrastructure with well-equipped laboratories</li>
+                            <li>Highly qualified and experienced faculty</li>
+                            <li>Industry-oriented curriculum</li>
+                            <li>Placement assistance and career guidance</li>
+                            <li>Research and development opportunities</li>
+                            <li>Sports and extracurricular facilities</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>College Location</h3>
+                        <p>NPR College is located in a serene environment at:</p>
+                        <p>Natham, Dindigul District, Tamil Nadu - 624401</p>
+                        <p>The campus spreads over 50 acres with lush greenery and modern facilities.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Staff Counts (Department Wise)</h3>
+                        <ul>
+                            <li>S&H: 25 faculty members</li>
+                            <li>CSE: 30 faculty members</li>
+                            <li>IT: 20 faculty members</li>
+                            <li>ECE: 28 faculty members</li>
+                            <li>EEE: 22 faculty members</li>
+                            <li>Civil: 18 faculty members</li>
+                            <li>Mech: 20 faculty members</li>
+                            <li>AIML: 15 faculty members</li>
+                            <li>AIDS: 12 faculty members</li>
+                            <li>Cybersecurity: 10 faculty members</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Research Page -->
+                <div class="page" id="researchPage">
+                    <div class="page-header">
+                        <h2>RESEARCH & DEVELOPMENT</h2>
+                    </div>
+                </div>
+
+                <!-- R&D Ethicals Page -->
+                <div class="page" id="rdEthicalsPage">
+                    <!-- Hero Section Pattern -->
+                    <div class="hero-section"
+                        style="height: 400px; min-height: 400px; background: linear-gradient(rgba(38, 65, 137, 0.8), rgba(38, 65, 137, 0.8)), url('showcase image/research_bg.jpg'); background-size: cover; background-position: center;">
+                        <div class="hero-content">
+                            <h1 style="font-size: 3rem; margin-bottom: 20px;">ETHICAL GUIDELINES</h1>
+                            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Upholding the utmost
+                                standards of honesty, integrity, and accountability in academic research at NPRCET.</p>
+                        </div>
+                    </div>
+
+                    <!-- Commitment Section -->
+                    <div class="vision-mission-section" style="background: white; color: var(--primary-color);">
+                        <div class="container">
+                            <div class="vm-grid"
+                                style="display: block; max-width: 1000px; margin: 0 auto; text-align: center;">
+                                <h2 style="font-size: 2.5rem; margin-bottom: 30px;">Our Commitment</h2>
+                                <p style="font-size: 1.2rem; line-height: 1.8; color: #444;">NPR College of Engineering
+                                    and Technology (NPRCET) is dedicated to fostering an environment of righteousness
+                                    and transparency. We require all faculty, research students (PhD, M.E, and
+                                    B.E/B.Tech), and technicians to strictly adhere to these standards in every
+                                    scientific endeavor.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Principles Section (Stat-item Pattern) -->
+                    <div class="stats-strip" style="padding: 60px 0;">
+                        <div class="container">
+                            <h2 style="text-align: center; color: white; margin-bottom: 50px; font-size: 2.22rem;">CORE
+                                ETHICAL PRINCIPLES</h2>
+                            <div class="stats-grid"
+                                style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fas fa-check-double"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">HONESTY</span>
+                                        <p style="color: white; font-size: 0.9rem; margin-top: 5px;">Truthfulness in
+                                            teaching, performing, and reporting research.</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fas fa-handshake"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">TRUST</span>
+                                        <p style="color: white; font-size: 0.9rem; margin-top: 5px;">Fostering mutual
+                                            respect to encourage sharing knowledge.</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fas fa-balance-scale"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">FAIRNESS</span>
+                                        <p style="color: white; font-size: 0.9rem; margin-top: 5px;">Crediting
+                                            scientific contributions and intellectual input.</p>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                                    <div class="stat-info">
+                                        <span class="stat-label">RESPECT</span>
+                                        <p style="color: white; font-size: 0.9rem; margin-top: 5px;">Respect for
+                                            scholarship, property, and legal norms.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ethics Committee Responsibilities -->
+                    <div class="vision-mission-section" style="background: #f4f7f6;">
+                        <div class="container">
+                            <h2
+                                style="text-align: center; color: var(--primary-color); margin-bottom: 50px; font-size: 2.22rem;">
+                                ETHICS COMMITTEE RESPONSIBILITIES</h2>
+                            <div class="vm-grid"
+                                style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px;">
+                                <div class="vm-card">
+                                    <div class="vm-icon"><i class="fas fa-shield-alt"></i></div>
+                                    <h3>Oversight & Protection</h3>
+                                    <ul class="vm-list">
+                                        <li>Advising and oversight of ethical standards.</li>
+                                        <li>Formulating and updating the 'Code of Ethics'.</li>
+                                        <li>Protection of Whistle-blowers against retaliation.</li>
+                                        <li>Recommending disciplinary actions for misconduct.</li>
+                                    </ul>
+                                </div>
+                                <div class="vm-card">
+                                    <div class="vm-icon"><i class="fas fa-search"></i></div>
+                                    <h3>Guidance & Investigation</h3>
+                                    <ul class="vm-list">
+                                        <li>Support for faculty and scholars in teaching/research.</li>
+                                        <li>Investigations into authorship and project disputes.</li>
+                                        <li>Guiding ethical publication in legitimate journals.</li>
+                                        <li>Addressing scientific and research misconduct.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Penalties Section -->
+                    <div class="vision-mission-section"
+                        style="background: var(--primary-color); color: white; padding: 100px 0;">
+                        <div class="container">
+                            <div class="vm-grid" style="align-items: center;">
+                                <div class="vm-card"
+                                    style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white;">
+                                    <h2 style="color: var(--secondary-color);">Recommended Penalties</h2>
+                                    <p style="color: #ccc; margin-bottom: 30px;">Misconduct results in severe
+                                        institutional consequences determined by the Ethics Committee:</p>
+                                    <ul class="vm-list" style="color: #eee;">
+                                        <li style="color: #eee;">Resubmission of academic assignments.</li>
+                                        <li style="color: #eee;">Failing grade in viva-voce or entire course.</li>
+                                        <li style="color: #eee;">Suspension from programs or contracts.</li>
+                                        <li style="color: #eee;">Withholding of completion certificates.</li>
+                                    </ul>
+                                </div>
+                                <div class="content-text" style="text-align: left; padding-left: 50px;">
+                                    <h3 style="color: var(--secondary-color); font-size: 2rem;">Professional Standards
+                                    </h3>
+                                    <p style="color: #ddd; font-size: 1.1rem;">By adhering to these principles, the
+                                        NPRCET community ensures its reputation for excellence and credibility in all
+                                        academic and research pursuits.</p>
+                                    <div style="margin-top: 30px; display: flex; gap: 20px;">
+                                        <div style="text-align: center;">
+                                            <i class="fas fa-university"
+                                                style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px; display: block;"></i>
+                                            <span
+                                                style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Integrity</span>
+                                        </div>
+                                        <div style="text-align: center;">
+                                            <i class="fas fa-shield-alt"
+                                                style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 10px; display: block;"></i>
+                                            <span
+                                                style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">Law</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- R&D Policies Page -->
+                <div class="page" id="rdPoliciesPage">
+                    <!-- Hero Section -->
+                    <div class="hero-section"
+                        style="height: 400px; min-height: 400px; background: linear-gradient(rgba(26, 45, 107, 0.85), rgba(26, 45, 107, 0.85)), url('showcase image/policy_bg.jpg'); background-size: cover; background-position: center;">
+                        <div class="hero-content">
+                            <h1 style="font-size: 3.5rem; margin-bottom: 20px;">RESEARCH POLICIES</h1>
+                            <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto;">Governance, Guidelines, and
+                                Incentives for Research & Development at NPRCET.</p>
+                        </div>
+                    </div>
+
+                    <!-- Vision & Mission (Dual Block) -->
+                    <div class="vision-mission-section" style="background: #ffffff;">
+                        <div class="container">
+                            <div class="vm-grid">
+                                <div class="vm-card" style="border-top-color: var(--primary-color);">
+                                    <div class="vm-icon"><i class="fas fa-university"></i></div>
+                                    <h2 style="font-size: 1.8rem; color: var(--primary-color);">Institute Vision &
+                                        Mission</h2>
+                                    <p style="color: var(--primary-color); font-weight: bold; margin-top: 15px;">Vision
+                                    </p>
+                                    <p>To develop students with intellectual curiosity and technical expertise to meet
+                                        the global needs.</p>
+                                    <p style="color: var(--primary-color); font-weight: bold; margin-top: 15px;">Mission
+                                    </p>
+                                    <ul class="vm-list">
+                                        <li>Academic excellence via quality technical education.</li>
+                                        <li>Improved Industry-Institute interactions.</li>
+                                        <li>Interpersonal skills and value-based education.</li>
+                                        <li>Solutions for real-time societal problems.</li>
+                                    </ul>
+                                </div>
+                                <div class="vm-card" style="border-top-color: var(--secondary-color);">
+                                    <div class="vm-icon"><i class="fas fa-microscope"></i></div>
+                                    <h2 style="font-size: 1.8rem; color: var(--primary-color);">R&D Centre Vision &
+                                        Mission</h2>
+                                    <p style="color: var(--primary-color); font-weight: bold; margin-top: 15px;">Vision
+                                    </p>
+                                    <p>To be a leading hub of innovation and research, driving transformative
+                                        advancements for societal benefits.</p>
+                                    <p style="color: var(--primary-color); font-weight: bold; margin-top: 15px;">Mission
+                                    </p>
+                                    <ul class="vm-list">
+                                        <li>Inculcate dynamic research in latest technologies.</li>
+                                        <li>Facilitate interdisciplinary technology transfer.</li>
+                                        <li>Foster industry-academia global collaboration.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- About & Objectives -->
+                    <div class="vision-mission-section" style="background: #f8f9fa;">
+                        <div class="container">
+                            <div class="vm-grid" style="align-items: center; gap: 60px;">
+                                <div class="content-text" style="text-align: left;">
+                                    <h2 style="color: var(--primary-color); margin-bottom: 25px;"><i
+                                            class="fas fa-info-circle" style="color: var(--secondary-color);"></i> About
+                                        R&D Centre</h2>
+                                    <p style="font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 20px;">
+                                        NPRCET actively promotes a culture of research engagement among faculty and
+                                        students. Activities span across regions like Computation, Energy, AI, Data
+                                        Science, and Simulation studies.</p>
+                                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Research Objectives
+                                    </h3>
+                                    <p style="font-size: 1.05rem; line-height: 1.7; color: #555;">Integral to fostering
+                                        a conducive research environment, our centre formulates strategic plans for
+                                        scientific research and provides specialized administrative support.</p>
+                                </div>
+                                <div class="stats-grid"
+                                    style="grid-template-columns: repeat(2, 1fr); background: var(--primary-color); padding: 30px; border-radius: 20px;">
+                                    <div class="stat-item" style="background: rgba(255,255,255,0.1);">
+                                        <div class="stat-icon"
+                                            style="min-width: 50px; height: 50px; font-size: 1.5rem;"><i
+                                                class="fas fa-lightbulb"></i></div>
+                                        <div class="stat-info"><span class="stat-label">Innovation</span></div>
+                                    </div>
+                                    <div class="stat-item" style="background: rgba(255,255,255,0.1);">
+                                        <div class="stat-icon"
+                                            style="min-width: 50px; height: 50px; font-size: 1.5rem;"><i
+                                                class="fas fa-cogs"></i></div>
+                                        <div class="stat-info"><span class="stat-label">Technology</span></div>
+                                    </div>
+                                    <div class="stat-item" style="background: rgba(255,255,255,0.1);">
+                                        <div class="stat-icon"
+                                            style="min-width: 50px; height: 50px; font-size: 1.5rem;"><i
+                                                class="fas fa-seedling"></i></div>
+                                        <div class="stat-info"><span class="stat-label">Incubation</span></div>
+                                    </div>
+                                    <div class="stat-item" style="background: rgba(255,255,255,0.1);">
+                                        <div class="stat-icon"
+                                            style="min-width: 50px; height: 50px; font-size: 1.5rem;"><i
+                                                class="fas fa-hand-holding-heart"></i></div>
+                                        <div class="stat-info"><span class="stat-label">Societal Benefit</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- R&D Activities Grid -->
+                    <div class="vision-mission-section" style="background: white;">
+                        <div class="container">
+                            <h2
+                                style="text-align: center; color: var(--primary-color); margin-bottom: 50px; font-size: 2.5rem;">
+                                R&D Activities</h2>
+                            <div class="compact-list"
+                                style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                                <div class="list-item"><i class="fas fa-money-bill-wave"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Managing and
+                                    utilizing research funds.</div>
+                                <div class="list-item"><i class="fas fa-users-cog"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Financial
+                                    support to faculty and students.</div>
+                                <div class="list-item"><i class="fas fa-calendar-alt"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Conferences,
+                                    seminars, and workshops.</div>
+                                <div class="list-item"><i class="fas fa-chart-line"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Monitoring
+                                    research publications & citations.</div>
+                                <div class="list-item"><i class="fas fa-award"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Establishing
+                                    Center of Excellence.</div>
+                                <div class="list-item"><i class="fas fa-user-graduate"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Facilitating PhD
+                                    registrations.</div>
+                                <div class="list-item"><i class="fas fa-file-signature"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Verifying
+                                    plagiarism prior to publication.</div>
+                                <div class="list-item"><i class="fas fa-paper-plane"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Submitting
+                                    research proposals to funding agencies.</div>
+                                <div class="list-item"><i class="fas fa-copyright"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Awareness and
+                                    registration of IPR.</div>
+                                <div class="list-item"><i class="fas fa-project-diagram"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Authorizing
+                                    funds for patents & copyrights.</div>
+                                <div class="list-item"><i class="fas fa-rocket"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Initial funding
+                                    for prototype projects.</div>
+                                <div class="list-item"><i class="fas fa-trophy"
+                                        style="margin-right: 10px; color: var(--secondary-color);"></i> Funds for
+                                    Hackathons and competitions.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guidelines Section -->
+                    <div class="vision-mission-section" style="background: var(--primary-color); color: white;">
+                        <div class="container">
+                            <h2
+                                style="text-align: center; color: var(--secondary-color); margin-bottom: 50px; font-size: 2.5rem;">
+                                R&D ACTIVITY GUIDELINES</h2>
+                            <div class="vm-grid"
+                                style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px;">
+                                <div
+                                    style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; border-left: 5px solid var(--secondary-color);">
+                                    <ul class="vm-list" style="color: rgba(255,255,255,0.9);">
+                                        <li style="color: white;">Faculty must submit min. one proposal annually.</li>
+                                        <li style="color: white;">Mandatory MoUs with research organizations.</li>
+                                        <li style="color: white;">Proposals must be routed through the Principal.</li>
+                                        <li style="color: white;">Institute name must be place of research in all
+                                            papers.</li>
+                                        <li style="color: white;">Plagiarism reports required before application.</li>
+                                    </ul>
+                                </div>
+                                <div
+                                    style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 15px; border-left: 5px solid var(--secondary-color);">
+                                    <ul class="vm-list" style="color: rgba(255,255,255,0.9);">
+                                        <li style="color: white;">Proofs of attendance must reach the R&D Cell.</li>
+                                        <li style="color: white;">Advances (up to 50%) settled within 15 days.</li>
+                                        <li style="color: white;">Reimbursement granted to the 1st author only.</li>
+                                        <li style="color: white;">Prior permission mandatory for all events.</li>
+                                        <li style="color: white;">Copies of papers/proceedings for the library.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Procedure Sections -->
+                    <div class="vision-mission-section" style="background: #ffffff;">
+                        <div class="container">
+                            <div class="vm-grid">
+                                <div style="text-align: left;">
+                                    <h2 style="color: var(--primary-color); margin-bottom: 30px;"><i
+                                            class="fas fa-clipboard-check" style="color: var(--secondary-color);"></i>
+                                        Prior Permission Procedure</h2>
+                                    <div class="compact-list" style="grid-template-columns: 1fr;">
+                                        <div class="list-item">1. Proper justification for participation.</div>
+                                        <div class="list-item">2. Forward application via HoD and Principal.</div>
+                                        <div class="list-item">3. Attach brochures, invitation letters, or emails.</div>
+                                        <div class="list-item">4. Provide breakdown of probable expenses.</div>
+                                        <div class="list-item">5. Attach paper/patent/copyright (PDF) and plagiarism
+                                            report.</div>
+                                    </div>
+                                </div>
+                                <div style="text-align: left;">
+                                    <h2 style="color: var(--primary-color); margin-bottom: 30px;"><i
+                                            class="fas fa-hand-holding-usd" style="color: var(--secondary-color);"></i>
+                                        Reimbursement Claim</h2>
+                                    <div class="compact-list" style="grid-template-columns: 1fr;">
+                                        <div class="list-item">1. Include prior approval letter/email.</div>
+                                        <div class="list-item">2. Provide detailed itemized expense list.</div>
+                                        <div class="list-item">3. Attach copy of participation certificate.</div>
+                                        <div class="list-item">4. Submit comprehensive program report.</div>
+                                        <div class="list-item">5. Library acknowledgment for submission.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incentive Scheme Section (Table Refined) -->
+                    <div class="vision-mission-section" style="background: #f4f7f6; padding: 100px 0;">
+                        <div class="container">
+                            <h2
+                                style="text-align: center; color: var(--primary-color); margin-bottom: 50px; font-size: 2.5rem;">
+                                Financial Support & Incentives</h2>
+                            <div class="card"
+                                style="padding: 0; overflow-x: auto; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                                <table
+                                    style="width: 100%; border-collapse: collapse; background: white; text-align: left; min-width: 800px;">
+                                    <thead>
+                                        <tr style="background: var(--primary-color); color: white;">
+                                            <th style="padding: 20px; border-bottom: 2px solid var(--secondary-color);">
+                                                S/N</th>
+                                            <th style="padding: 20px; border-bottom: 2px solid var(--secondary-color);">
+                                                Particulars</th>
+                                            <th style="padding: 20px; border-bottom: 2px solid var(--secondary-color);">
+                                                Incentive</th>
+                                            <th style="padding: 20px; border-bottom: 2px solid var(--secondary-color);">
+                                                Condition</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody style="color: #444;">
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">1</td>
+                                            <td style="padding: 15px 20px;">Research Paper to referred journals</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                Reg. Fees (Max ₹3000)</td>
+                                            <td style="padding: 15px 20px;">WoS, Scopus, IEEE, Springer, ACM</td>
+                                        </tr>
+                                        <tr style="background: #fafafa; border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">2</td>
+                                            <td style="padding: 15px 20px;">Research Paper to indexed journals</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                Reg. Fees (Max ₹2000)</td>
+                                            <td style="padding: 15px 20px;">UGC Approved Journal</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">3</td>
+                                            <td style="padding: 15px 20px;">Paper to top institutes (IIT/NIT/IIIT)</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                Reg. Fees (Max ₹2000)</td>
+                                            <td style="padding: 15px 20px;">IIT, NIT, IIIT, IISc</td>
+                                        </tr>
+                                        <tr style="background: #fafafa; border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">5</td>
+                                            <td style="padding: 15px 20px;">National/International Conference</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                Duty Leave</td>
+                                            <td style="padding: 15px 20px;">First author, min. 1 year service</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">9</td>
+                                            <td style="padding: 15px 20px;">Filing a Patent</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                25% Reg. Fees</td>
+                                            <td style="padding: 15px 20px;">Once in a Semester</td>
+                                        </tr>
+                                        <tr style="background: #fafafa; border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">10</td>
+                                            <td style="padding: 15px 20px;">Award of patent</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                ₹5000</td>
+                                            <td style="padding: 15px 20px;">Institute name in patent</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">12</td>
+                                            <td style="padding: 15px 20px;">Paper with DOI in referred journals</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                ₹2000</td>
+                                            <td style="padding: 15px 20px;">Post publication with DOI</td>
+                                        </tr>
+                                        <tr style="background: #fafafa; border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">15</td>
+                                            <td style="padding: 15px 20px;">Textbook with Int. Publisher</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                ₹3000</td>
+                                            <td style="padding: 15px 20px;">Post successful publication</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">17</td>
+                                            <td style="padding: 15px 20px;">NPTEL Gold/Silver Cert.</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                50% Exam Fees</td>
+                                            <td style="padding: 15px 20px;">After successful completion</td>
+                                        </tr>
+                                        <tr style="background: #fafafa; border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">21</td>
+                                            <td style="padding: 15px 20px;">Post-doctoral Study</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                Leave with 50% Salary</td>
+                                            <td style="padding: 15px 20px;">Min. 2 years' service</td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid #eee;">
+                                            <td style="padding: 15px 20px;">25</td>
+                                            <td style="padding: 15px 20px;">Financial Grant Received</td>
+                                            <td
+                                                style="padding: 15px 20px; color: var(--primary-color); font-weight: bold;">
+                                                5% to PI, 5% to Co-PI</td>
+                                            <td style="padding: 15px 20px;">Against Grant Received</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="text-align: center; margin-top: 30px; color: #666; font-style: italic;">* Note:
+                                This is an overview of selected incentives. Please refer to the full R&D portal for
+                                detailed categories.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UG Departments Page -->
+                <div class="page" id="ugPage">
+                    <div class="page-header">
+                        <h2>UG Departments</h2>
+                    </div>
+                    <div class="department-list">
+                        <div class="department-card" data-dept="civil">
+                            <h3>Civil</h3>
+                            <p>Civil Engineering</p>
+                        </div>
+                        <div class="department-card" data-dept="cse">
+                            <h3>CSE</h3>
+                            <p>Computer Science and Engineering</p>
+                        </div>
+                        <div class="department-card" data-dept="aiml">
+                            <h3>AI & ML</h3>
+                            <p>Artificial Intelligence & Machine Learning</p>
+                        </div>
+                        <div class="department-card" data-dept="cybersecurity">
+                            <h3>Cyber Security</h3>
+                            <p>Cyber Security Department</p>
+                        </div>
+                        <div class="department-card" data-dept="ece">
+                            <h3>ECE</h3>
+                            <p>Electronics & Communication Engineering</p>
+                        </div>
+                        <div class="department-card" data-dept="eee">
+                            <h3>EEE</h3>
+                            <p>Electrical & Electronics Engineering</p>
+                        </div>
+                        <div class="department-card" data-dept="mech">
+                            <h3>Mechanical</h3>
+                            <p>Mechanical Engineering</p>
+                        </div>
+                        <div class="department-card" data-dept="aids">
+                            <h3>AI & DS</h3>
+                            <p>Artificial Intelligence & Data Science</p>
+                        </div>
+                        <div class="department-card" data-dept="it">
+                            <h3>IT</h3>
+                            <p>Information Technology</p>
+                        </div>
+                        <div class="department-card" data-dept="mba">
+                            <h3>MBA</h3>
+                            <p>Management Studies</p>
+                        </div>
+                        <div class="department-card" data-dept="mca">
+                            <h3>MCA</h3>
+                            <p>Computer Applications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PG Departments Page -->
+                <div class="page" id="pgPage">
+                    <div class="page-header">
+                        <h2>PG Departments</h2>
+                    </div>
+                    <div class="department-list">
+                        <div class="department-card" data-dept="mca">
+                            <h3>MCA</h3>
+                            <p>Master of Computer Applications</p>
+                        </div>
+                        <div class="department-card" data-dept="mtech-cse">
+                            <h3>M.Tech CSE</h3>
+                            <p>Master of Technology in Computer Science</p>
+                        </div>
+                        <div class="department-card" data-dept="mtech-ece">
+                            <h3>M.Tech ECE</h3>
+                            <p>Master of Technology in Electronics</p>
+                        </div>
+                        <div class="department-card" data-dept="mba">
+                            <h3>MBA</h3>
+                            <p>Master of Business Administration</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PhD Departments Page -->
+                <div class="page" id="phdPage">
+                    <div class="page-header">
+                        <h2>PhD Departments</h2>
+                    </div>
+                    <div class="department-list">
+                        <div class="department-card" data-dept="phd-cse">
+                            <h3>PhD CSE</h3>
+                            <p>Doctorate in Computer Science</p>
+                        </div>
+                        <div class="department-card" data-dept="phd-ece">
+                            <h3>PhD ECE</h3>
+                            <p>Doctorate in Electronics</p>
+                        </div>
+                        <div class="department-card" data-dept="phd-civil">
+                            <h3>PhD Civil</h3>
+                            <p>Doctorate in Civil Engineering</p>
+                        </div>
+                        <div class="department-card" data-dept="phd-mech">
+                            <h3>PhD Mech</h3>
+                            <p>Doctorate in Mechanical Engineering</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Details Page -->
+                <div class="page" id="deptDetailsPage">
+                    <div class="page-header">
+                        <h2 id="deptDetailsTitle">Department Details</h2>
+                    </div>
+                    <div class="card">
+                        <h3>Laboratory Details</h3>
+                        <div id="labDetails">
+                            <!-- Lab details will be populated here -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Facilities</h3>
+                        <div id="facilitiesDetails">
+                            <!-- Facilities details will be populated here -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Repair Service Challans</h3>
+                        <div id="repairDetails">
+                            <!-- Repair details will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Decorative Bar -->
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <!-- Branding Column -->
+                <div class="footer-col footer-logo-section">
+                    <img src="showcase%20image/cetlogo.jpg" alt="NPR College Logo">
+                    <p class="footer-motto">NPR, we believe that given the right push, guidance and infrastructure,
+                        every student can reach beyond himself to become a super achiever!</p>
+                    <div class="social-connectivity">
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/nprinstitutions" target="_blank" class="social-icon"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/npr_groupofinstitutions_offl/" target="_blank"
+                                class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/company/npr-group-of-institutions/" target="_blank"
+                                class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.youtube.com/@nprgroupofinstitutions/" target="_blank"
+                                class="social-icon"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.whatsapp.com/channel/0029Vaid9cS05MUcZuNT5a13/" target="_blank"
+                                class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright-info">&copy; 2005 - 2026 NPR Group of Institutions, All rights reserved.</p>
+                    <ul class="footer-nav-links">
+                        <li><a href="#">Alumni</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Rules and Regulations</a></li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+    </div>
+
+    <script>
+        // Valid login credentials
+        const validCredentials = [
+            { username: 'admin', password: 'npr2024' },
+            { username: 'faculty', password: 'npr2024' },
+            { username: 'student', password: 'npr2024' }
+        ];
+
+        // Department data
+        const departmentData = {
+            // UG Departments
+            'civil': {
+                name: 'Civil Engineering',
+                labs: [
+                    { name: 'Structural Lab', systems: 20, description: 'Structural analysis and testing equipment' },
+                    { name: 'Surveying Lab', systems: 15, description: 'Land surveying and measurement instruments' },
+                    { name: 'Concrete Lab', systems: 25, description: 'Concrete testing and analysis' }
+                ],
+                facilities: [
+                    'Universal testing machines',
+                    'Advanced surveying equipment',
+                    'Material testing instruments'
+                ],
+                repairs: [
+                    { id: 'CIV001', date: '2023-05-20', description: 'Testing machine calibration', status: 'Completed' },
+                    { id: 'CIV002', date: '2023-07-25', description: 'Survey equipment maintenance', status: 'In Progress' }
+                ]
+            },
+            'cse': {
+                name: 'Computer Science and Engineering',
+                labs: [
+                    { name: 'Programming Lab', systems: 60, description: 'Software development environment' },
+                    { name: 'Networking Lab', systems: 30, description: 'Computer networks and communication' },
+                    { name: 'Database Lab', systems: 40, description: 'Database management systems' }
+                ],
+                facilities: [
+                    'High-speed internet',
+                    'Latest software tools',
+                    'Server infrastructure'
+                ],
+                repairs: [
+                    { id: 'CSE001', date: '2023-06-12', description: 'Server rack maintenance', status: 'Completed' },
+                    { id: 'CSE002', date: '2023-07-18', description: 'UPS battery replacement', status: 'Completed' }
+                ]
+            },
+            'aiml': {
+                name: 'Artificial Intelligence and Machine Learning',
+                labs: [
+                    { name: 'AI Lab', systems: 40, description: 'High-performance computing for AI algorithms' },
+                    { name: 'Machine Learning Lab', systems: 35, description: 'Dedicated systems for ML model training' }
+                ],
+                facilities: [
+                    'GPU-enabled workstations',
+                    'AI development frameworks',
+                    'Large datasets repository'
+                ],
+                repairs: [
+                    { id: 'AIML001', date: '2023-07-10', description: 'GPU server maintenance', status: 'Completed' },
+                    { id: 'AIML002', date: '2023-08-05', description: 'Network switch upgrade', status: 'Pending' }
+                ]
+            },
+            'cybersecurity': {
+                name: 'Cyber Security',
+                labs: [
+                    { name: 'Cyber Lab', systems: 30, description: 'Cybersecurity tools and simulation environment' },
+                    { name: 'Forensics Lab', systems: 25, description: 'Digital forensics and investigation tools' }
+                ],
+                facilities: [
+                    'Isolated network environment',
+                    'Security testing tools',
+                    'Incident response simulation'
+                ],
+                repairs: [
+                    { id: 'CYB001', date: '2023-07-05', description: 'Firewall firmware update', status: 'Completed' },
+                    { id: 'CYB002', date: '2023-08-15', description: 'Security software update', status: 'Pending' }
+                ]
+            },
+            'ece': {
+                name: 'Electronics and Communication Engineering',
+                labs: [
+                    { name: 'Electronics Lab', systems: 40, description: 'Electronic circuit design and testing' },
+                    { name: 'Communication Lab', systems: 35, description: 'Communication systems and signal processing' },
+                    { name: 'VLSI Lab', systems: 25, description: 'VLSI design and fabrication' }
+                ],
+                facilities: [
+                    'Oscilloscopes and signal generators',
+                    'Communication system simulators',
+                    'VLSI design software'
+                ],
+                repairs: [
+                    { id: 'ECE001', date: '2023-06-08', description: 'Oscilloscope calibration', status: 'Completed' },
+                    { id: 'ECE002', date: '2023-08-12', description: 'Signal generator repair', status: 'Pending' }
+                ]
+            },
+            'eee': {
+                name: 'Electrical and Electronics Engineering',
+                labs: [
+                    { name: 'Power Systems Lab', systems: 30, description: 'Electrical power systems analysis' },
+                    { name: 'Control Systems Lab', systems: 25, description: 'Control systems and automation' },
+                    { name: 'Electrical Machines Lab', systems: 20, description: 'Electrical machines testing' }
+                ],
+                facilities: [
+                    'Power system simulators',
+                    'Control system hardware',
+                    'Electrical measurement instruments'
+                ],
+                repairs: [
+                    { id: 'EEE001', date: '2023-05-30', description: 'Transformer maintenance', status: 'Completed' },
+                    { id: 'EEE002', date: '2023-07-22', description: 'Motor controller upgrade', status: 'In Progress' }
+                ]
+            },
+            'mech': {
+                name: 'Mechanical Engineering',
+                labs: [
+                    { name: 'Thermodynamics Lab', systems: 25, description: 'Thermal systems and heat transfer' },
+                    { name: 'CAD/CAM Lab', systems: 40, description: 'Computer-aided design and manufacturing' },
+                    { name: 'Dynamics Lab', systems: 20, description: 'Mechanical dynamics and vibrations' }
+                ],
+                facilities: [
+                    'CAD software licenses',
+                    '3D printing and prototyping',
+                    'Vibration analysis equipment'
+                ],
+                repairs: [
+                    { id: 'MECH001', date: '2023-06-05', description: '3D printer maintenance', status: 'Completed' },
+                    { id: 'MECH002', date: '2023-08-20', description: 'CAD software update', status: 'Pending' }
+                ]
+            },
+            'aids': {
+                name: 'Artificial Intelligence and Data Science',
+                labs: [
+                    { name: 'Data Science Lab', systems: 35, description: 'Data analysis and visualization tools' },
+                    { name: 'Big Data Lab', systems: 25, description: 'Hadoop and Spark clusters for big data processing' }
+                ],
+                facilities: [
+                    'High-performance computing clusters',
+                    'Data visualization software',
+                    'Cloud computing resources'
+                ],
+                repairs: [
+                    { id: 'AIDS001', date: '2023-06-25', description: 'Server storage expansion', status: 'Completed' },
+                    { id: 'AIDS002', date: '2023-08-10', description: 'Software license renewal', status: 'In Progress' }
+                ]
+            },
+            'it': {
+                name: 'Information Technology',
+                labs: [
+                    { name: 'Web Technology Lab', systems: 45, description: 'Web development and design tools' },
+                    { name: 'Software Engineering Lab', systems: 35, description: 'Software development lifecycle tools' },
+                    { name: 'Mobile Computing Lab', systems: 30, description: 'Mobile application development' }
+                ],
+                facilities: [
+                    'Latest development frameworks',
+                    'Mobile device testing',
+                    'Project management tools'
+                ],
+                repairs: [
+                    { id: 'IT001', date: '2023-06-18', description: 'Software license update', status: 'Completed' },
+                    { id: 'IT002', date: '2023-08-08', description: 'Mobile device replacement', status: 'Completed' }
+                ]
+            },
+            'mba': {
+                name: 'Management Studies',
+                labs: [
+                    { name: 'Business Analytics Lab', systems: 40, description: 'Business data analysis and visualization' },
+                    { name: 'Simulation Lab', systems: 30, description: 'Business scenario simulation' }
+                ],
+                facilities: [
+                    'Business intelligence tools',
+                    'Case study databases',
+                    'Simulation software'
+                ],
+                repairs: [
+                    { id: 'MBA001', date: '2023-06-14', description: 'Software update', status: 'Completed' },
+                    { id: 'MBA002', date: '2023-08-28', description: 'Database maintenance', status: 'Pending' }
+                ]
+            },
+            'mca': {
+                name: 'Computer Applications',
+                labs: [
+                    { name: 'Advanced Programming Lab', systems: 50, description: 'Advanced software development environment' },
+                    { name: 'Database Management Lab', systems: 35, description: 'Advanced database systems' }
+                ],
+                facilities: [
+                    'Enterprise software tools',
+                    'Advanced database systems',
+                    'Project development environment'
+                ],
+                repairs: [
+                    { id: 'MCA001', date: '2023-07-15', description: 'Software license renewal', status: 'Completed' },
+                    { id: 'MCA002', date: '2023-08-25', description: 'Server maintenance', status: 'In Progress' }
+                ]
+            },
+            // PG Departments
+            'mtech-cse': {
+                name: 'M.Tech Computer Science',
+                labs: [
+                    { name: 'Research Lab', systems: 30, description: 'Advanced computing research environment' },
+                    { name: 'Specialization Lab', systems: 25, description: 'Domain-specific computing resources' }
+                ],
+                facilities: [
+                    'Research computing resources',
+                    'Specialized software tools',
+                    'Thesis support environment'
+                ],
+                repairs: [
+                    { id: 'MTECH001', date: '2023-06-28', description: 'Research software update', status: 'Completed' },
+                    { id: 'MTECH002', date: '2023-08-18', description: 'Computing cluster upgrade', status: 'Pending' }
+                ]
+            },
+            'mtech-ece': {
+                name: 'M.Tech Electronics',
+                labs: [
+                    { name: 'Advanced Electronics Lab', systems: 25, description: 'Advanced electronic systems design' },
+                    { name: 'Research Lab', systems: 20, description: 'Electronics research and development' }
+                ],
+                facilities: [
+                    'Advanced measurement instruments',
+                    'Research-grade equipment',
+                    'Specialized design software'
+                ],
+                repairs: [
+                    { id: 'MTECHE001', date: '2023-07-08', description: 'Equipment calibration', status: 'Completed' },
+                    { id: 'MTECHE002', date: '2023-08-22', description: 'Research software license', status: 'In Progress' }
+                ]
+            },
+            // PhD Departments
+            'phd-cse': {
+                name: 'PhD Computer Science',
+                labs: [
+                    { name: 'Doctoral Research Lab', systems: 20, description: 'Advanced computing research environment' },
+                    { name: 'Thesis Lab', systems: 15, description: 'Thesis writing and research support' }
+                ],
+                facilities: [
+                    'High-performance computing',
+                    'Research publication support',
+                    'International journal access'
+                ],
+                repairs: [
+                    { id: 'PHDCSE001', date: '2023-07-20', description: 'Research software update', status: 'Completed' },
+                    { id: 'PHDCSE002', date: '2023-09-05', description: 'Computing resource expansion', status: 'In Progress' }
+                ]
+            },
+            'phd-ece': {
+                name: 'PhD Electronics',
+                labs: [
+                    { name: 'Advanced Research Lab', systems: 18, description: 'Cutting-edge electronics research' },
+                    { name: 'Thesis Support Lab', systems: 12, description: 'Doctoral research support environment' }
+                ],
+                facilities: [
+                    'Specialized research equipment',
+                    'International collaboration tools',
+                    'Publication support'
+                ],
+                repairs: [
+                    { id: 'PHDECE001', date: '2023-07-25', description: 'Research equipment maintenance', status: 'Completed' },
+                    { id: 'PHDECE002', date: '2023-09-10', description: 'Lab infrastructure upgrade', status: 'Pending' }
+                ]
+            },
+            'phd-civil': {
+                name: 'PhD Civil Engineering',
+                labs: [
+                    { name: 'Structural Research Lab', systems: 15, description: 'Advanced structural engineering research' },
+                    { name: 'Materials Lab', systems: 12, description: 'Advanced materials research' }
+                ],
+                facilities: [
+                    'Advanced testing equipment',
+                    'Research publication support',
+                    'International standards access'
+                ],
+                repairs: [
+                    { id: 'PHDCIV001', date: '2023-07-30', description: 'Testing equipment calibration', status: 'Completed' },
+                    { id: 'PHDCIV002', date: '2023-09-15', description: 'Research material procurement', status: 'In Progress' }
+                ]
+            },
+            'phd-mech': {
+                name: 'PhD Mechanical Engineering',
+                labs: [
+                    { name: 'Advanced Dynamics Lab', systems: 16, description: 'Advanced mechanical systems research' },
+                    { name: 'Thermal Research Lab', systems: 14, description: 'Advanced thermal systems research' }
+                ],
+                facilities: [
+                    'Advanced simulation software',
+                    'Research-grade instrumentation',
+                    'International journal access'
+                ],
+                repairs: [
+                    { id: 'PHDMECH001', date: '2023-08-05', description: 'Simulation software update', status: 'Completed' },
+                    { id: 'PHDMECH002', date: '2023-09-20', description: 'Research equipment maintenance', status: 'Pending' }
+                ]
+            }
+        };
+
+        // Page navigation
+        document.addEventListener('DOMContentLoaded', function () {
+            // Intro page removed - initialize animations immediately
+            setTimeout(initScrollAnimations, 100);
+
+            // Generate random captcha
+            function generateCaptcha() {
+                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                let captcha = '';
+                for (let i = 0; i < 6; i++) {
+                    captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                document.getElementById('captchaText').textContent = captcha;
+            }
+
+            generateCaptcha();
+            // Toggle password visibility
+            document.getElementById('togglePassword').addEventListener('click', function () {
+                const passwordInput = document.getElementById('password');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.textContent = type === 'password' ? '👁️' : '👁️';
+            });
+
+            // Refresh captcha
+            document.getElementById('refreshCaptcha').addEventListener('click', generateCaptcha);
+
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const captchaInput = document.getElementById('captchaInput').value;
+                const captchaText = document.getElementById('captchaText').textContent;
+
+                // Check credentials
+                const isValidUser = validCredentials.some(cred =>
+                    cred.username === username && cred.password === password
+                );
+
+                if (isValidUser && captchaInput === captchaText) {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('portal').style.display = 'block';
+
+                    // Initialize scroll animations after login
+                    setTimeout(initScrollAnimations, 100);
+                } else {
+                    alert('Invalid username, password or captcha. Please try again.');
+                    generateCaptcha();
+                }
+            });
+
+            // Menu toggle
+            document.getElementById('menuBtn').addEventListener('click', function () {
+                document.getElementById('sidebar').classList.add('active');
+            });
+
+            document.getElementById('closeBtn').addEventListener('click', function () {
+                document.getElementById('sidebar').classList.remove('active');
+            });
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function () {
+                document.getElementById('portal').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('sidebar').classList.remove('active');
+                document.getElementById('loginForm').reset();
+                generateCaptcha();
+            });
+
+            // Department dropdown toggle
+            document.getElementById('deptToggle').addEventListener('click', function (e) {
+                e.preventDefault();
+                this.classList.toggle('active');
+                document.getElementById('deptMenu').classList.toggle('active');
+            });
+
+            // R&D dropdown toggle
+            const rdToggle = document.getElementById('rdToggle');
+            if (rdToggle) {
+                rdToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    this.classList.toggle('active');
+                    document.getElementById('rdMenu').classList.toggle('active');
+                });
+            }
+
+            // Page navigation
+            const menuLinks = document.querySelectorAll('.menu-link');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+
+                    // Hide all pages
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
+                    });
+
+                    // Show target page
+                    document.getElementById(targetPage + 'Page').classList.add('active');
+
+                    // Close sidebar on mobile
+                    document.getElementById('sidebar').classList.remove('active');
+
+                    // Reinitialize scroll animations when switching pages
+                    setTimeout(initScrollAnimations, 100);
+                });
+            });
+
+            // Department card click
+            const departmentCards = document.querySelectorAll('.department-card');
+            departmentCards.forEach(card => {
+                card.addEventListener('click', function () {
+                    const deptCode = this.getAttribute('data-dept');
+                    const deptData = departmentData[deptCode];
+
+                    if (deptData) {
+                        // Update department details page
+                        document.getElementById('deptDetailsTitle').textContent = deptData.name;
+
+                        // Populate lab details
+                        let labHTML = '';
+                        deptData.labs.forEach(lab => {
+                            labHTML += `
+                                <div style="margin-bottom: 15px;">
+                                    <h4>${lab.name}</h4>
+                                    <p><strong>Systems:</strong> ${lab.systems}</p>
+                                    <p>${lab.description}</p>
+                                </div>
+                            `;
+                        });
+                        document.getElementById('labDetails').innerHTML = labHTML;
+
+                        // Populate facilities
+                        let facilitiesHTML = '<ul>';
+                        deptData.facilities.forEach(facility => {
+                            facilitiesHTML += `<li>${facility}</li>`;
+                        });
+                        facilitiesHTML += '</ul>';
+                        document.getElementById('facilitiesDetails').innerHTML = facilitiesHTML;
+
+                        // Populate repair details
+                        let repairHTML = '<table style="width: 100%; border-collapse: collapse;">';
+                        repairHTML += `
+                            <tr>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Challan ID</th>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Date</th>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Description</th>
+                                <th style="border: 1px solid #ddd; padding: 8px;">Status</th>
+                            </tr>
+                        `;
+                        deptData.repairs.forEach(repair => {
+                            repairHTML += `
+                                <tr>
+                                    <td style="border: 1px solid #ddd; padding: 8px;">${repair.id}</td>
+                                    <td style="border: 1px solid #ddd; padding: 8px;">${repair.date}</td>
+                                    <td style="border: 1px solid #ddd; padding: 8px;">${repair.description}</td>
+                                    <td style="border: 1px solid #ddd; padding: 8px;">${repair.status}</td>
+                                </tr>
+                            `;
+                        });
+                        repairHTML += '</table>';
+                        document.getElementById('repairDetails').innerHTML = repairHTML;
+
+                        // Show department details page
+                        document.querySelectorAll('.page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        document.getElementById('deptDetailsPage').classList.add('active');
+
+                        // Close sidebar on mobile
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                });
+            });
+
+            // Header navigation buttons functionality
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const targetPage = this.getAttribute('data-page');
+
+                    // Hide all pages
+                    document.querySelectorAll('.page').forEach(page => {
+                        page.classList.remove('active');
+                    });
+
+                    // Show target page
+                    document.getElementById(targetPage + 'Page').classList.add('active');
+
+                    // Close sidebar if open
+                    document.getElementById('sidebar').classList.remove('active');
+
+                    // Reinitialize scroll animations when switching pages
+                    setTimeout(initScrollAnimations, 100);
+                });
+            });
+
+            // Scroll animation function
+            function initScrollAnimations() {
+                const animatedElements = document.querySelectorAll('.fade-in-up, .slide-in-left-delay, .slide-in-right-delay');
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+
+                animatedElements.forEach(element => {
+                    observer.observe(element);
+                });
+            }
+
+            // Back to Top Button
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Recruiters Slider Logic
+            const recruitersTrack = document.getElementById('recruitersTrack');
+            if (recruitersTrack) {
+                // Clone the logos for infinite loop
+                const logos = Array.from(recruitersTrack.children);
+                logos.forEach(logo => {
+                    const clone = logo.cloneNode(true);
+                    recruitersTrack.appendChild(clone);
+                });
+
+                let scrollPos = 0;
+                const scrollSpeed = 0.5;
+
+                function marquee() {
+                    scrollPos += scrollSpeed;
+                    if (scrollPos >= recruitersTrack.scrollWidth / 2) {
+                        scrollPos = 0;
+                    }
+                    recruitersTrack.style.transform = `translateX(-${scrollPos}px)`;
+                    requestAnimationFrame(marquee);
+                }
+                marquee();
+            }
+
+            // Stats Counter Animation
+            const statsSection = document.querySelector('.stats-strip');
+            const statNumbers = document.querySelectorAll('.stat-number');
+            let started = false; // Function started ? No
+
+            function startCount(el) {
+                let goal = el.dataset.count;
+                let count = 0;
+                let increment = Math.ceil(goal / 100); // Adjust speed
+                let interval = setInterval(() => {
+                    count += increment;
+                    if (count >= goal) {
+                        count = goal;
+                        clearInterval(interval);
+                    }
+                    el.innerText = '+' + count.toLocaleString();
+                }, 20);
+            }
+
+            if (statsSection) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !started) {
+                        statNumbers.forEach(num => startCount(num));
+                        started = true;
+                    }
+                }, { threshold: 0.5 });
+
+                observer.observe(statsSection);
+            }
+
+            // Hyperlapse Typing Animation
+            const hyperlapseText = "NPR College of Engineering and Technology (NPRCET) is one of the premier autonomous institutions in South Tamil Nadu situated near Natham in Dindigul District. The institution was established in 2008 by Titan Educational Trust with an exalted aim of uplifting the rural students to excel in the field of Engineering and Technology. It is approved by AICTE and affiliated to Anna University, Chennai. The institution was accredited by NAAC with A Grade and 3.25 CGPA in 2021 and received Autonomous status in 2023 for 10 years. CSE, EEE, ECE, and Mechanical Engineering programmes are accredited with NBA. The institution offers 9 Under Graduate courses in Engineering, 3 Post Graduate courses including Management Studies and Ph.D Research Programme in Faculty of Electronics and Communication Engineering.";
+
+            const typingElement = document.getElementById('typingText');
+            const cursorElement = document.getElementById('typingCursor');
+            const hyperlapseImage = document.getElementById('hyperlapseImage');
+            const hyperlapseSection = document.getElementById('hyperlapseSection');
+            let i = 0;
+            let isTyping = false;
+
+            function typeWriter() {
+                if (typingElement && i < hyperlapseText.length) {
+                    typingElement.textContent += hyperlapseText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, Math.random() * 10 + 5);
+                } else if (cursorElement) {
+                    cursorElement.style.display = 'none';
+                }
+            }
+
+            if (hyperlapseSection) {
+                const hyperlapseObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            if (hyperlapseImage) hyperlapseImage.classList.add('visible');
+                            if (!isTyping) {
+                                isTyping = true;
+                                setTimeout(typeWriter, 500);
+                            }
+                        }
+                    });
+                }, { threshold: 0.1 });
+                hyperlapseObserver.observe(hyperlapseSection);
+            }
+            // Initialize scroll animations check
+            if (document.getElementById('portal').style.display === 'block') {
+                setTimeout(initScrollAnimations, 100);
+            }
+
+            // Courses Slider Logic
+            const coursesContainer = document.getElementById('coursesContainer');
+            const prevBtn = document.getElementById('prevSlideBtn');
+            const nextBtn = document.getElementById('nextSlideBtn');
+            let slideInterval;
+
+            if (coursesContainer) {
+                const originalCards = Array.from(document.querySelectorAll('.course-card'));
+                const cardWidth = 320 + 20; // Card width + gap
+
+                // Clone cards for infinite loop
+                originalCards.slice().reverse().forEach(card => {
+                    const cloneBefore = card.cloneNode(true);
+                    cloneBefore.classList.add('clone-before');
+                    coursesContainer.insertBefore(cloneBefore, coursesContainer.firstChild);
+                });
+
+                originalCards.forEach(card => {
+                    const cloneAfter = card.cloneNode(true);
+                    cloneAfter.classList.add('clone-after');
+                    coursesContainer.appendChild(cloneAfter);
+                });
+
+                let allCards = document.querySelectorAll('.course-card');
+
+                // Set initial scroll position
+                // The first set (clones) has length originalCards.length
+                const initialScroll = (originalCards.length * cardWidth);
+                coursesContainer.scrollLeft = initialScroll;
+
+                // Scroll Handling
+                // coursesContainer.addEventListener('scroll', () => {
+                //    handleInfiniteScroll();
+                //    updateActiveCard();
+                // }); 
+                // We handle scroll in animation loop now
+
+                // Button Events
+                if (prevBtn) prevBtn.addEventListener('click', () => {
+                    // Manual navigation might be tricky with continuous scroll. 
+                    // Let's just boost the scroll position
+                    coursesContainer.scrollLeft -= cardWidth;
+                });
+
+                if (nextBtn) nextBtn.addEventListener('click', () => {
+                    coursesContainer.scrollLeft += cardWidth;
+                });
+
+                // Auto slide
+                let animationId;
+                const speed = 1; // Pixels per frame
+
+                function animateScroll() {
+                    coursesContainer.scrollLeft += speed;
+                    handleInfiniteScroll();
+                    updateActiveCard();
+                    animationId = requestAnimationFrame(animateScroll);
+                }
+
+                startAutoSlide();
+
+                // NO PAUSE ON HOVER (Removed mouseenter/mouseleave)
+
+                updateActiveCard();
+
+                function handleInfiniteScroll() {
+                    const totalWidth = originalCards.length * cardWidth;
+                    // If scrolled too far left (into the first set of clones)
+                    if (coursesContainer.scrollLeft < 50) {
+                        coursesContainer.scrollLeft += totalWidth;
+                    }
+                    // If scrolled too far right (into the third set of clones)
+                    else if (coursesContainer.scrollLeft >= totalWidth * 2) {
+                        coursesContainer.scrollLeft -= totalWidth;
+                    }
+                }
+
+                function updateActiveCard() {
+                    const containerCenter = coursesContainer.scrollLeft + (coursesContainer.offsetWidth / 2);
+                    let closestCard = null;
+                    let minDistance = Infinity;
+
+                    allCards.forEach(card => {
+                        const cardCenter = card.offsetLeft + (card.offsetWidth / 2);
+                        const distance = Math.abs(containerCenter - cardCenter);
+                        if (distance < minDistance) {
+                            minDistance = distance;
+                            closestCard = card;
+                        }
+                    });
+
+                    allCards.forEach(card => {
+                        if (card === closestCard) {
+                            card.classList.add('active');
+                        } else {
+                            card.classList.remove('active');
+                        }
+                    });
+                }
+
+                function slide(direction) {
+                    // Not used in continuous mode essentially, or just jumps
+                    if (direction === 'next') {
+                        coursesContainer.scrollLeft += cardWidth;
+                    } else {
+                        coursesContainer.scrollLeft -= cardWidth;
+                    }
+                }
+
+                function startAutoSlide() {
+                    cancelAnimationFrame(animationId);
+                    animateScroll();
+                }
+
+                function resetAutoSlide() {
+                    // No reset needed for continuous flow really, unless we stopped it
+                    startAutoSlide();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
